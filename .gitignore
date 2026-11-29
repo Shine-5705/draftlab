@@ -1,0 +1,10 @@
+node_modules/
+# GRID data must never be committed (GRID data licence)
+stl-hackathon-2026-grid-starter/
+data/
+*.zst
+*.jsonl
+*.parquet
+*.duckdb
+*.sqlite
+*.db
