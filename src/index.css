@@ -99,3 +99,9 @@ tr:last-child td { border-bottom: 0; }
 .method p, .method li { color: #2b2f36; max-width: 78ch; }
 .method code { background: var(--line2); padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
 @media print { .topbar, .controls, .noprint { display: none !important; } .page { padding: 0; } .card { break-inside: avoid; } }
+
+.champ > span > span { white-space: nowrap; }
+.shift { table-layout: fixed; } .shift td:first-child, .shift th:first-child { width: 34%; }
+.shift .wrap { white-space: normal; text-align: right; line-height: 1.35; }
+.cand:disabled { cursor: default; color: inherit; }
+.cand:not(:disabled):hover { border-color: var(--accent); }

@@ -56,13 +56,13 @@ export default function Scout({ team, setTeam, openSeries }: { team: string; set
           <ul className="findings">{find.map((f, i) => <li key={i}>{f}</li>)}</ul>
         </Card>
         <Card title="Fearless: how the draft shifts across a series" note="all games in scope">
-          <table><thead><tr><th></th>{shift.map((s) => <th key={s.n} className="num">{s.n}</th>)}</tr></thead><tbody>
+          <table className="shift"><thead><tr><th></th>{shift.map((s) => <th key={s.n} className="num">{s.n}</th>)}</tr></thead><tbody>
             <tr><td className="muted">Games</td>{shift.map((s) => <td key={s.n} className="num">{s.games}</td>)}</tr>
             <tr><td className="muted">Record</td>{shift.map((s) => <td key={s.n} className="num"><WL w={s.wins} n={s.games} /></td>)}</tr>
             <tr><td className="muted" title="Share of picks that are in the player's personal top 3">Comfort picks</td>{shift.map((s) => <td key={s.n} className="num">{s.games ? `${Math.round(s.comfort * 100)}%` : "–"}</td>)}</tr>
             <tr><td className="muted" title="Average number of each player's top 3 already picked earlier in the series">Top-3 already burned</td>{shift.map((s) => <td key={s.n} className="num">{s.games ? s.burnedComfort.toFixed(2) : "–"}</td>)}</tr>
             <tr><td className="muted">Distinct champions</td>{shift.map((s) => <td key={s.n} className="num">{s.uniqueChamps}</td>)}</tr>
-            <tr><td className="muted">Most picked</td>{shift.map((s) => <td key={s.n} className="num small">{s.topPicks.slice(0, 3).map(([c, k]) => `${c} ${k}`).join(", ") || "–"}</td>)}</tr>
+            <tr><td className="muted">Most picked</td>{shift.map((s) => <td key={s.n} className="small wrap">{s.topPicks.slice(0, 3).map(([c, k]) => `${c} ${k}`).join(", ") || "–"}</td>)}</tr>
           </tbody></table>
         </Card>
       </div>

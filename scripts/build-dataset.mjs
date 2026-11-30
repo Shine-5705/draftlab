@@ -51,7 +51,7 @@ for (const r of pbRaw.rows) {
     roster[side] = picks[side].map((c, i) => {
       const k = sbPicks[side].indexOf(c);
       const role = ROLES.includes(pickRole[side][i]) ? pickRole[side][i] : ROLES[k] ?? null;
-      return { champion: c, role, player: k >= 0 ? sbPlayers[side][k] || null : null };
+      return { champion: c, role, player: k >= 0 ? clean(sbPlayers[side][k]) || null : null };
     });
   }
   const side = (t) => ({ dragons: num(sg[`Team${t}Dragons`]), barons: num(sg[`Team${t}Barons`]), towers: num(sg[`Team${t}Towers`]),

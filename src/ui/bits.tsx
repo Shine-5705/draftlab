@@ -7,7 +7,7 @@ export function Champ({ name, size, sub }: { name: string | null; size?: "lg"; s
   if (!name) return <span className="champ faint">—</span>;
   return (
     <span className="champ">
-      <img className={`ico ${size ?? ""}`} src={icon(name)} alt="" loading="lazy" />
+      <img className={`ico ${size ?? ""}`} src={icon(name)} alt="" loading="eager" />
       <span style={{ minWidth: 0 }}><span>{name}</span>{sub && <div className="small muted">{sub}</div>}</span>
     </span>
   );
