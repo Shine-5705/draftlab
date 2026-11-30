@@ -8,7 +8,7 @@ export default function Method() {
       <div className="page-head"><div><h1>Data and method</h1><p>Where the numbers come from, how they are computed, and what DraftLab does not claim.</p></div></div>
       <div className="grid g3" style={{ marginBottom: 16 }}>
         <div className="card"><div className="muted small">Pro games</div><div className="kpi">{m.games}</div><div className="small muted">{m.events.length} events · {m.teams} teams</div></div>
-        <div className="card"><div className="muted small">Fearless rules check</div><div className="kpi">{v ? `${v.legalUnderHardFearless}/${v.games}` : "–"}</div><div className="small muted">real games legal when replayed under hard Fearless ({v?.multiGameSeries} multi-game series)</div></div>
+        <div className="card"><div className="muted small">Fearless rules check</div><div className="kpi">{v ? `${v.legalUnderHardFearless}/${v.games}` : "–"}</div><div className="small muted">real games legal when replayed under hard Fearless ({v?.multiGameSeries} multi-game series). Control: {v ? `${v.control.withRepeat}/${v.control.drafts}` : "–"} game-1 drafts reuse a champion from the team's previous series, so the check can fail.</div></div>
         <div className="card"><div className="muted small">Data snapshot</div><div className="kpi">{m.fetchedAt.slice(0, 10)}</div><div className="small muted">{m.dropped} rows dropped · {m.unknownChampionNames.length} unknown champions</div></div>
       </div>
       <div className="card">

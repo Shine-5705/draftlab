@@ -1,5 +1,10 @@
 {
- "checkedAt": "2026-11-30T17:50:46.894Z",
+ "control": {
+  "description": "game-1 drafts that reuse a champion the same team picked in its previous series",
+  "drafts": 682,
+  "withRepeat": 521
+ },
+ "checkedAt": "2026-11-30T17:55:18.036Z",
  "dataset": "2026-11-30T17:49:20.004Z",
  "series": 369,
  "multiGameSeries": 306,

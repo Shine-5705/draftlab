@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 import type { Dataset, Role } from "../lib/types.ts";
 import { championRoles } from "../lib/analytics.ts";
 
-export interface Validation { series: number; multiGameSeries: number; games: number; legalUnderHardFearless: number; checkedAt: string }
+export interface Validation { control: { drafts: number; withRepeat: number }; series: number; multiGameSeries: number; games: number; legalUnderHardFearless: number; checkedAt: string }
 interface Ctx { ds: Dataset; roles: Map<string, Map<Role, number>>; icon: (name: string) => string; validation: Validation | null }
 const C = createContext<Ctx | null>(null);
 export const useData = () => useContext(C)!;

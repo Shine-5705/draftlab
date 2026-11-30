@@ -36,7 +36,21 @@ for (const [match, gs] of bySeries) {
   }
   if (repeat) e.seriesWithRepeat++;
 }
-const report = { checkedAt: new Date().toISOString(), dataset: ds.meta.fetchedAt, series, multiGameSeries: multi, games, legalUnderHardFearless: legal, perEvent, violations };
+// Negative control: the same check across series boundaries. If repeats are common between consecutive series of a
+// team but absent within series, the 0-violation result reflects the Fearless rule, not a check that can never fail.
+const lastPicks = new Map(); let ctrlGames = 0, ctrlRepeat = 0;
+for (const gs of [...bySeries.values()].sort((a, b) => a[0].date.localeCompare(b[0].date))) {
+  const g1 = gs[0];
+  for (const side of ["blue", "red"]) {
+    const team = g1[side], mine = new Set(g1.roster[side].map((r) => r.champion));
+    const prev = lastPicks.get(team);
+    if (prev) { ctrlGames++; if ([...mine].some((c) => prev.has(c))) ctrlRepeat++; }
+    lastPicks.set(team, new Set(gs.flatMap((g) => g.roster[g.blue === team ? "blue" : "red"].map((r) => r.champion))));
+  }
+}
+const control = { description: "game-1 drafts that reuse a champion the same team picked in its previous series", drafts: ctrlGames, withRepeat: ctrlRepeat };
+const report = { control, checkedAt: new Date().toISOString(), dataset: ds.meta.fetchedAt, series, multiGameSeries: multi, games, legalUnderHardFearless: legal, perEvent, violations };
+console.log(`control: ${ctrlRepeat}/${ctrlGames} game-1 drafts reuse a champion from the team's previous series`);
 console.log(`${legal}/${games} games in ${series} series (${multi} with 2+ games) are legal under hard Fearless`);
 for (const [ev, e] of Object.entries(perEvent)) console.log(`  ${ev}: ${e.legalGames}/${e.games} legal, ${e.seriesWithRepeat} series with a repeated champion`);
 if (process.argv[2]) await writeFile(process.argv[2], JSON.stringify(report, null, 1));

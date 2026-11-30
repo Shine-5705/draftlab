@@ -58,7 +58,7 @@ for (const r of pbRaw.rows) {
     heralds: num(sg[`Team${t}RiftHeralds`]), grubs: num(sg[`Team${t}VoidGrubs`]), atakhans: num(sg[`Team${t}Atakhans`]),
     gold: num(sg[`Team${t}Gold`]), kills: num(sg[`Team${t}Kills`]) });
   games.push({
-    id: r.GameId, match: r.MatchId, event: eventName(r.OverviewPage), page: r.OverviewPage, n: Number(r.N_GameInMatch) || 1,
+    id: r.GameId, match: r.MatchId, event: eventName(r.OverviewPage), page: r.OverviewPage, n: Number(r.N_GameInMatch ?? r["N GameInMatch"]) || 1,
     date: (sg.DateTime_UTC || sg["DateTime UTC"] || "").slice(0, 16), patch: sg.Patch || null,
     blue: clean(sg.Team1), red: clean(sg.Team2), winner: clean(sg.WinTeam) === clean(sg.Team1) ? "blue" : "red",
     minutes: num(sg.Gamelength_Number ?? sg["Gamelength Number"]), actions, roster, obj: { blue: side(1), red: side(2) },
