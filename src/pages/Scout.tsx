@@ -17,6 +17,7 @@ export default function Scout({ team, setTeam, openSeries }: { team: string; set
   const picks = useMemo(() => A.pickProfile(tg), [tg]);
   const bans = useMemo(() => A.banProfile(tg), [tg]);
   const bansVs = useMemo(() => A.banProfile(tg, true), [tg]);
+  const denial = useMemo(() => A.denialCheck(tg), [tg]);
   const fp = useMemo(() => A.firstPicks(tg), [tg]);
   const pools = useMemo(() => A.playerPools(tg), [tg]);
   const shift = useMemo(() => A.fearlessShift(ds, all), [ds, all]);
@@ -87,6 +88,20 @@ export default function Scout({ team, setTeam, openSeries }: { team: string; set
               <td><Bar v={b.share} /></td><td className="num small">{b.n}/{tg.length}</td></tr>)}</tbody></table>
           </Card>
         </div>
+      </div>
+
+      <div style={{ marginBottom: 16 }}>
+        <Card title="Denial check" note="their record when they picked a key champion, when it was banned against them, and otherwise · descriptive, not causal">
+          {denial.length === 0 ? <div className="empty small">Not enough games in this filter.</div> :
+          <table className="denial"><thead><tr><th>Champion</th><th className="num">Picked it</th><th className="num">Banned vs them</th><th className="num">Neither</th><th>Read</th></tr></thead>
+            <tbody>{denial.map((d) => { const r = (x: { w: number; n: number }) => x.n ? x.w / x.n : NaN;
+              const gap = r(d.picked) - r(d.banned);
+              const read = d.banned.n < 5 ? "too few bans to compare" : gap >= 0.15 ? "worse when denied — ban candidate" : gap <= -0.15 ? "no worse when denied" : "little difference";
+              const caveat = d.banned.n >= 5 && d.banned.n < 10 ? " (small sample)" : "";
+              return <tr key={d.champion}><td><Champ name={d.champion} /></td>
+                <td className="num"><WL w={d.picked.w} n={d.picked.n} /></td><td className="num"><WL w={d.banned.w} n={d.banned.n} /></td>
+                <td className="num"><WL w={d.open.w} n={d.open.n} /></td><td className="small muted">{read}{caveat}</td></tr>; })}</tbody></table>}
+        </Card>
       </div>
 
       <div className="grid g3" style={{ marginBottom: 16 }}>

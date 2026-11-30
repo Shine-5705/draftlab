@@ -9,18 +9,18 @@ Detected 1 package.json files under the project to install dependencies
 File file:///workspace/draftlab/package.json is skipped
 Scanning scope…
 Analyzing code in …/src/main.tsx
-Analyzing code in …/src/ui/data.tsx
-Analyzing code in …/src/ui/filters.ts
-Analyzing code in …/src/App.tsx
-Analyzing code in …/src/lib/stats.ts
-Analyzing code in …/src/ui/bits.tsx
-Analyzing code in …/src/pages/Scout.tsx
 Analyzing code in …/src/pages/Method.tsx
 Analyzing code in …/src/index.css
 Analyzing code in …/src/lib/types.ts
-Analyzing code in …/src/engine/fearless.js
-Analyzing code in …/src/lib/analytics.ts
+Analyzing code in …/src/ui/data.tsx
+Analyzing code in …/src/App.tsx
+Analyzing code in …/src/ui/filters.ts
 Analyzing code in …/src/pages/Series.tsx
+Analyzing code in …/src/lib/stats.ts
+Analyzing code in …/src/ui/bits.tsx
+Analyzing code in …/src/engine/fearless.js
+Analyzing code in …/src/pages/Scout.tsx
+Analyzing code in …/src/lib/analytics.ts
 Analyzing code in …/src/pages/Draft.tsx
 
 Done.

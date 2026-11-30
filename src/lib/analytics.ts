@@ -240,3 +240,19 @@ export function findings(ds: Dataset, team: string, tg: TeamGame[]): string[] {
   if (best) out.push(`Best record on a champion picked 4+ times: ${best.champion} ${best.wins}-${best.n - best.wins}.`);
   return out;
 }
+
+export interface DenialRow { champion: string; picked: { w: number; n: number }; banned: { w: number; n: number }; open: { w: number; n: number } }
+/** For a team's most-picked champions: their record when they picked it, when the opponent banned it, and when it was
+ *  neither picked by them nor banned against them. Descriptive only: bans are not random, so this is not causal. */
+export function denialCheck(tg: TeamGame[], k = 8, minPicks = 5): DenialRow[] {
+  return pickProfile(tg).filter((p) => p.n >= minPicks).slice(0, k).map(({ champion }) => {
+    const row: DenialRow = { champion, picked: { w: 0, n: 0 }, banned: { w: 0, n: 0 }, open: { w: 0, n: 0 } };
+    for (const { g, side, won } of tg) {
+      const picked = g.roster[side].some((r) => r.champion === champion);
+      const banned = g.actions.some(([s, t, c]) => s !== side && t === "ban" && c === champion);
+      const b = picked ? row.picked : banned ? row.banned : row.open;
+      b.n++; if (won) b.w++;
+    }
+    return row;
+  });
+}

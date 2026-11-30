@@ -1,0 +1,63 @@
+# Methodology
+
+## 1. Data collection (`scripts/fetch-leaguepedia.mjs`)
+- The script queries the Leaguepedia Cargo API for `PicksAndBansS7` (the 20 draft actions in order) and
+  `ScoreboardGames` (teams, sides, winner, length, patch, objectives, and per-player champion and role) for 21
+  events, joined on `GameId`.
+- Requests are paged 500 rows at a time with a 6 s pause between them and exponential back-off, to respect
+  Leaguepedia's rate limits. Results are cached per event.
+
+## 2. Dataset build (`scripts/build-dataset.mjs`)
+- `PicksAndBansS7.Team1/Team2` follow the match listing, not the side. The blue side is taken from
+  `ScoreboardGames.Team1`, and the actions are swapped when needed. A sanity check confirms that the five picks per
+  side match the scoreboard champions: 0 mismatches and 0 dropped games.
+- Champion names are normalised to Data Dragon names (0 unknown). Player names are cleaned of disambiguation
+  suffixes.
+- The output, `public/data/draftlab.json`, has 909 games. Each game records the 20 actions, rosters and objectives.
+
+## 3. Fearless rules engine (`src/engine/fearless.js`)
+- The engine is pure and deterministic. It uses the standard 20-step tournament order and supports three modes:
+  hard Fearless (picked in any earlier game means unavailable to both teams), soft (unavailable to the picking
+  team) and classic. A final-game reset option is also available.
+- **Validation (`scripts/validate-fearless.mjs`):** every real series is replayed through the engine, with the
+  best-of inferred from the winner's game count. Result: 909/909 games legal.
+- **Negative control:** 521/682 game-1 drafts reuse a champion from the team's previous series, so the check would
+  catch real violations.
+
+## 4. Scouting analytics (`src/lib/analytics.ts`)
+- **Presence, pick and ban shares:** counts over the team's games in scope, always shown with `k/n`.
+- **Win-loss:** raw records, with a 95% Wilson score interval in the tooltip. Samples under 5 are flagged.
+- **First picks:** blue B1 and red R1/R2 counts.
+- **Player pools:** each player's champions in the scope, keyed by scoreboard role.
+- **Fearless shift:** games are bucketed by game number in the series (1, 2, 3+). For each bucket the table shows:
+  - games and record;
+  - comfort share: picks that fall in that player's top-3 most-played champions in the scope;
+  - top-3 already burned: how many of each player's top 3 were picked earlier in the same series, averaged over
+    players and games;
+  - distinct champions;
+  - most-picked champions.
+- **Denial check:** for the team's most-picked champions (5+ picks), each game falls into one of three groups:
+  they picked it, the opponent banned it, or neither. The table shows the record in each group, with Wilson
+  intervals and a small-sample note. It is descriptive, not causal, because bans aren't random. A gap of 15+
+  points with at least 5 bans is labelled a ban candidate.
+- **Comfort fallbacks:** when a player's top-3 champion was burned before a game, what they played instead.
+- **Draft assistant:**
+  - *Opponent's likely action:* their historical choices at the same phase and action type. Unavailable champions
+    and roles they have already filled are excluded. In game 2 and game 3+, only their drafts from that game number
+    are used when n ≥ 8.
+  - *Ban targets:* their most-picked champions still available to them. Score = pick share × (1 + that champion's
+    share of its main player's games), which pushes one-trick dependencies up.
+  - *Our pools:* our players' champions for roles we still need, excluding burned and taken champions.
+
+## 5. What we deliberately don't do
+- No win-probability or "draft score" model. With only tens of games per team in a scope, such a model would look
+  precise without being reliable. Coaches get the counts and decide.
+- No GRID data, scraped video or private data.
+
+## 6. Tests and CI
+- `node --test` (13 tests) covers two areas:
+  - Engine: draft order, hard and soft burning, legality within a game, series end and final-game reset, undo.
+  - Analytics on the real dataset: 20 actions and 10 picks per game, no duplicate champion within a game,
+    side/game-number filters, pick counting, burned-before, predictions that never suggest an unavailable champion,
+    and Wilson intervals.
+- CI runs the tests and the 909-game replay, builds the site and deploys it to GitHub Pages.

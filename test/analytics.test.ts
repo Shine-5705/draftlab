@@ -61,3 +61,11 @@ test("wilson interval contains the point estimate", () => {
   const [lo, hi] = wilson(7, 10);
   assert.ok(lo < 0.7 && hi > 0.7 && lo > 0 && hi < 1);
 });
+
+test("denialCheck splits every game into picked / banned-against / neither", () => {
+  const tg = A.teamGames(ds, "Cloud9", {});
+  for (const d of A.denialCheck(tg)) {
+    assert.equal(d.picked.n + d.banned.n + d.open.n, tg.length);
+    assert.ok(d.picked.w <= d.picked.n && d.banned.w <= d.banned.n);
+  }
+});
