@@ -22,6 +22,8 @@ export default function Method() {
           <li><b>Comfort picks</b> are each player's top 3 champions by games in the sample. "Top-3 already burned" counts how many of them were picked earlier in the same series.</li>
           <li><b>Likely next action</b> ranks the opponent's champions by how often they took that action (ban or pick) in the same draft phase, removing champions that are unavailable and, for picks, champions whose usual role they have already filled.</li>
           <li><b>Ban targets</b> rank the opponent's picks by pick share × (1 + the share of the main player's games on that champion), so champions central to one player's pool rise.</li>
+          <li><b>Game-stage predictions.</b> In game 2 and game 3+ of a draft-room series, likely actions and ban targets use only the opponent's drafts from that game number when there are at least 8 of them; otherwise all games.</li>
+          <li><b>Denial check</b> splits a team's games by whether they picked a key champion, it was banned against them, or neither, and shows the record in each. Bans are not random, so this is descriptive, not causal.</li>
         </ul>
         <h2>Limits</h2>
         <ul>
