@@ -3,7 +3,9 @@
 **A Fearless draft room and opponent-scouting tool for League of Legends coaches.**
 Built for the Cloud9 x JetBrains hackathon, Category 2: Macro Scouting & Draft Management.
 
-**Live:** https://shine-5705.github.io/draftlab/ · **Demo video:** [`media/DraftLab_demo.mp4`](media/DraftLab_demo.mp4) (2:27, captioned)
+**Live:** https://shine-5705.github.io/draftlab/ · **Demo video:** [`media/DraftLab_demo.mp4`](media/DraftLab_demo.mp4) (2:35, captioned)
+
+**Deck:** [`pitch/DraftLab_deck.pdf`](pitch/DraftLab_deck.pdf) · **Submission draft:** [`submission/DEVPOST.md`](submission/DEVPOST.md)
 
 DraftLab answers the two coaching questions in the category brief using 909 real pro games:
 

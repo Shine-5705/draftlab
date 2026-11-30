@@ -1,5 +1,5 @@
-# Records the captioned demo video: headless Chrome screenshots at ~12 fps, assembled with ffmpeg.
-# usage: npm run build && npx vite preview --port 4173 & ; python3 scripts/record-demo.py ; then see rec/list.txt
+# Records the captioned demo: headless Chrome screenshots (~12 fps) + ffmpeg concat (see rec/list.txt).
+# usage: npm run build && npx vite preview --port 4173 &  then  python3 scripts/record-demo.py
 import asyncio, os, sys
 from playwright.async_api import async_playwright
 ICON = os.environ.get("ICON_DIR", "media-cache/icons")  # local copy of Data Dragon icons, not committed
@@ -65,7 +65,10 @@ async def main():
         await cap("By game 3+ an average of 1.5 of each Cloud9 player's top-3 champions are already burned."); await w(5000)
         await pg.evaluate("window.scrollBy({top: 640, behavior:'smooth'})"); await w(1000)
         await cap("Pick priority, their bans, bans against them, first picks — each with k/n and Wilson intervals on win-loss."); await w(6000)
-        await pg.evaluate("window.scrollBy({top: 900, behavior:'smooth'})"); await w(1000)
+        await scroll_to(".denial", 160)
+        await cap("Denial check: Cloud9 went 11-3 on Gnar, 4-4 when it was banned against them. Descriptive, sample sizes shown."); await w(6500)
+        await scroll_to(".pools, .card:has(.pool-grid)", 120)
+        await pg.evaluate("window.scrollBy({top: 500, behavior:'smooth'})"); await w(1000)
         await cap("Player pools, and what each player falls back to when a comfort pick is already burned."); await w(6000)
         await pg.evaluate("window.scrollTo({top:0, behavior:'smooth'})"); await w(800)
         await pg.locator("select").first.select_option(label=None, index=None, value=None) if False else None

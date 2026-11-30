@@ -11,7 +11,7 @@ Submit via "Enter a Submission" on the hackathon site (needs Shine's Devpost acc
 | Category | **Category 2 (LoL): Macro Scouting & Draft Management System** |
 | Code repository | https://github.com/Shine-5705/draftlab (public, MIT licence at the root) |
 | Working demo | https://shine-5705.github.io/draftlab/ |
-| Demo video (YouTube, public, under 3 min) | **TODO (Shine): upload `media/DraftLab_demo.mp4` (2:3x) and paste the link** |
+| Demo video (YouTube, public, under 3 min) | **TODO (Shine): upload `media/DraftLab_demo.mp4` (~2:3x, under 3 min) and paste the link** |
 | JetBrains tool(s) used | WebStorm 2026.3 (code inspections, project config). Add Junie/Air only if actually used. |
 | Methodology write-up | Paste the section below; full version at https://github.com/Shine-5705/draftlab/blob/master/docs/METHODOLOGY.md |
 | Bonus: Best AI-Powered Workflow Story (optional) | https://github.com/Shine-5705/draftlab/blob/master/docs/AI_WORKFLOW.md |
