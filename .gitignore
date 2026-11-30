@@ -1,10 +1,12 @@
 node_modules/
-# GRID data must never be committed (GRID data licence)
+dist/
+.DS_Store
+# GRID data must never be committed (GRID data licence). DraftLab uses only public Leaguepedia data.
 stl-hackathon-2026-grid-starter/
-data/
+grid/
 *.zst
-*.jsonl
 *.parquet
 *.duckdb
 *.sqlite
 *.db
+raw-cache/

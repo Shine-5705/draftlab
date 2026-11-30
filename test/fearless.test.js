@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import * as F from "../src/fearless.js";
+import * as F from "../src/engine/fearless.js";
 
 const champs = Array.from({ length: 200 }, (_, i) => `C${i}`);
 function playGame(s, blue, offset, winner) {
