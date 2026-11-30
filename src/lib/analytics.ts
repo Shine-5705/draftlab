@@ -1,5 +1,5 @@
 // Descriptive draft analytics over public pro-match data. Every number is a count from the dataset;
-// nothing is modelled or invented. Shares are always shown with their sample size.
+// nothing is modeled or invented. Shares are always shown with their sample size.
 import type { ActionType, Dataset, Game, Role, Side } from "./types.ts";
 import { ROLES } from "./types.ts";
 import { inc, top } from "./stats.ts";
@@ -182,7 +182,6 @@ export function seriesOf(ds: Dataset, team?: string): SeriesView[] {
 }
 
 // ---------- live draft support ----------
-export interface LiveState { actions: (string | null)[]; ourSide: Side; unavailable: Set<string> }
 export interface Candidate { champion: string; count: number; of: number; why: string }
 
 /** Opponent's most frequent choices for the given action type in the given draft phase (empirical, filtered by availability
@@ -235,7 +234,7 @@ export function findings(ds: Dataset, team: string, tg: TeamGame[]): string[] {
   const g1 = shift[0], g3 = shift[2];
   if (g1.games >= 3 && g3.games >= 3)
     out.push(`Comfort picks (each player's top 3) make up ${Math.round(g1.comfort * 100)}% of picks in game 1 vs ${Math.round(g3.comfort * 100)}% in game 3+ (${g1.games} vs ${g3.games} games); by game 3+ an average of ${g3.burnedComfort.toFixed(1)} of each player's top 3 are already burned.`);
-  const flex = picks.filter((p) => p.roles.length > 1 && p.n >= 3);
+  const flex = picks.filter((p) => p.roles.length > 1 && p.roles[1][1] >= 2);
   if (flex.length) out.push(`Flex picks (played in 2+ roles): ${flex.slice(0, 4).map((p) => `${p.champion} (${p.roles.map(([r, k]) => `${r} ${k}`).join(", ")})`).join("; ")}.`);
   const best = picks.filter((p) => p.n >= 4).sort((a, b) => b.wins / b.n - a.wins / a.n)[0];
   if (best) out.push(`Best record on a champion picked 4+ times: ${best.champion} ${best.wins}-${best.n - best.wins}.`);

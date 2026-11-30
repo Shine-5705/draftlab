@@ -1,0 +1,26 @@
+<problems>
+<problem>
+  <file>file://$PROJECT_DIR$/src/index.css</file>
+  <line>57</line>
+  <module>draftlab</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/index.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector lg is never used</description>
+  <highlighted_element>.lg</highlighted_element>
+  <language>CSS</language>
+  <offset>4</offset>
+  <length>3</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/src/index.css</file>
+  <line>104</line>
+  <module>draftlab</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/index.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector wrap is never used</description>
+  <highlighted_element>.wrap</highlighted_element>
+  <language>CSS</language>
+  <offset>7</offset>
+  <length>5</length>
+</problem></problems>

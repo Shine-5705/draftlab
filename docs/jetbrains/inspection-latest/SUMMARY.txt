@@ -1,0 +1,2 @@
+CssUnusedSymbol	src/index.css:57	Selector lg is never used
+CssUnusedSymbol	src/index.css:104	Selector wrap is never used

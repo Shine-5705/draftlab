@@ -1,0 +1,10 @@
+# WebStorm 2026.3.0.1 inspect.sh, first run, before fixes (commit after 'Tests ... CI')
+CssNonIntegerLengthInPixels	src/index.css:67	Float px values may render differently on different browsers
+CssNonIntegerLengthInPixels	src/index.css:80	Float px values may render differently on different browsers
+CssNonIntegerLengthInPixels	src/index.css:100	Float px values may render differently on different browsers
+CssUnusedSymbol	src/index.css:14	Selector mono is never used
+CssUnusedSymbol	src/index.css:58	Selector lg is never used
+CssUnusedSymbol	src/index.css:105	Selector wrap is never used
+GrazieStyle	src/lib/analytics.ts:2	American English does not double '-l-' in suffixes
+JSUnusedGlobalSymbols	src/lib/stats.ts:8	Unused constant pct
+JSUnusedGlobalSymbols	src/lib/analytics.ts:185	Unused interface LiveState

@@ -11,6 +11,13 @@ export const DRAFT_ORDER = [
   ["red", "pick"], ["blue", "pick"], ["blue", "pick"], ["red", "pick"],
 ];
 
+/**
+ * @typedef {"blue"|"red"} Side
+ * @typedef {{ side: Side, type: "ban"|"pick", team: string, champion: string|null }} Action
+ * @typedef {{ number: number, blue: string, red: string, decider: boolean, actions: Action[], winner: string|null }} Game
+ * @typedef {{ teamA: string, teamB: string, bestOf: 1|3|5, mode: "hard"|"soft"|"none", resetFinalGame: boolean, games: Game[], current: Game|null }} Series
+ */
+
 /** Rule variants.
  *  hard: a champion picked by either team in an earlier game is unavailable to both teams.
  *  soft: a champion is unavailable only to the team that picked it earlier.
@@ -49,7 +56,11 @@ export function startGame(s, { blue }) {
   return { ...s, current: { number: s.games.length + 1, blue, red, actions: [], decider: isDecider(s) } };
 }
 
-/** Champions a team may not pick in the current game because of earlier games. */
+/** Champions a team may not pick in the current game because of earlier games.
+ * @param {Series} s
+ * @param {string} team
+ * @returns {Set<string>}
+ */
 export function burnedFor(s, team) {
   const out = new Set();
   if (s.mode === "none" || (s.resetFinalGame && s.current && s.current.decider)) return out;

@@ -1,0 +1,28 @@
+Starting up WebStorm 2026.3.0.1 (build WS-263.7307.348)…done.
+Opening project…
+done.
+Initializing project…Loaded the 'Project Default' profile from the file '/workspace/draftlab/.idea/inspectionProfiles/Project_Default.xml'
+done.
+Inspecting with the 'Project Default' profile
+
+Detected 1 package.json files under the project to install dependencies
+File file:///workspace/draftlab/package.json is skipped
+Scanning scope…
+Analyzing code in …/src/main.tsx
+Analyzing code in …/src/ui/data.tsx
+Analyzing code in …/src/ui/filters.ts
+Analyzing code in …/src/App.tsx
+Analyzing code in …/src/lib/stats.ts
+Analyzing code in …/src/ui/bits.tsx
+Analyzing code in …/src/pages/Scout.tsx
+Analyzing code in …/src/pages/Method.tsx
+Analyzing code in …/src/index.css
+Analyzing code in …/src/lib/types.ts
+Analyzing code in …/src/engine/fearless.js
+Analyzing code in …/src/lib/analytics.ts
+Analyzing code in …/src/pages/Series.tsx
+Analyzing code in …/src/pages/Draft.tsx
+
+Done.
+
+2 findings -> /workspace/draftlab/docs/jetbrains/inspection-latest/SUMMARY.txt
