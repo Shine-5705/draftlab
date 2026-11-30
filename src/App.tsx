@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { DataProvider, useData } from "./ui/data.tsx";
 import Scout from "./pages/Scout.tsx";
 import Draft from "./pages/Draft.tsx";
@@ -15,6 +15,11 @@ function Shell() {
   const [team, setTeam] = useState("Cloud9");
   const [match, setMatch] = useState<string | null>(null);
   const setTab = (t: Tab) => { setTabS(t); history.replaceState(null, "", `#${t}`); window.scrollTo(0, 0); };
+  useEffect(() => {
+    const on = () => { const h = location.hash.slice(1) as Tab; if (TABS.some(([t]) => t === h)) setTabS(h); };
+    window.addEventListener("hashchange", on);
+    return () => window.removeEventListener("hashchange", on);
+  }, []);
   return <>
     <header className="topbar"><div className="topbar-in">
       <div className="brand"><div className="brand-mark">D</div>DraftLab</div>

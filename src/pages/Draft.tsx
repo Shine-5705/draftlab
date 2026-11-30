@@ -63,10 +63,19 @@ export default function Draft({ defaultTeam }: { defaultTeam: string }) {
     const theirOpen = openRolesFor(picksOf(theirSide), roles), ourOpen = openRolesFor(picksOf(ourSide), roles);
     const theirBurn = F.burnedFor(s, them), ourBurn = F.burnedFor(s, us);
     const isThem = next.team === them;
+    // Fearless-aware sample: in game 2 or game 3+ use the opponent's drafts from that point of a series when there
+    // are enough of them, because their priorities shift as champions burn.
+    const bucket = g.number >= 3 ? 3 : g.number;
+    const inBucket = oppTg.filter(({ g: x }) => (x.n >= 3 ? 3 : x.n) === bucket);
+    const useBucket = bucket > 1 && inBucket.length >= 8;
+    const opp = useBucket ? inBucket : oppTg;
+    const sampleNote = `${opp.length} ${short(them)} games${useBucket ? ` · game ${bucket === 3 ? "3+" : "2"} only` : ""}`;
     return {
+      sampleNote,
       isThem, phase, type: next.type, nextSide,
-      predicted: A.predictOpponent(oppTg, next.type as "ban" | "pick", phase, new Set([...taken, ...(next.type === "pick" ? theirBurn : [])]), next.type === "pick" ? theirOpen : new Set(), roles),
-      bans: A.suggestBans(oppTg, new Set([...taken, ...theirBurn]), theirOpen, roles),
+      // bans: skip champions we can't pick anyway; picks: skip champions burned for them
+      predicted: A.predictOpponent(opp, next.type as "ban" | "pick", phase, new Set([...taken, ...(next.type === "pick" ? theirBurn : ourBurn)]), next.type === "pick" ? theirOpen : new Set(), roles),
+      bans: A.suggestBans(opp, new Set([...taken, ...theirBurn]), theirOpen, roles),
       ours: A.ourOptions(ourTg, new Set([...taken, ...ourBurn]), ourOpen),
       unavailable,
     };
@@ -147,7 +156,7 @@ export default function Draft({ defaultTeam }: { defaultTeam: string }) {
           <Side side="red" />
         </div>}
         {g && assist && <div className="grid g3" style={{ marginTop: 16 }}>
-          <Card title={`${short(them)} — likely ${assist.type === "ban" ? "bans" : "picks"} now`} note={`${oppTg.length} games of ${short(them)}`}>
+          <Card title={`${short(them)} — likely ${assist.type === "ban" ? "bans" : "picks"} now`} note={assist.sampleNote}>
             <div className="assist">{assist.predicted.length === 0 ? <div className="empty small">No history for this phase.</div> :
               assist.predicted.map((c) => <button key={c.champion} className="cand" onClick={() => !assist.isThem ? null : act(c.champion)} disabled={!assist.isThem}>
                 <Champ name={c.champion} /><span className="spacer" /><span className="why">{c.count}/{c.of}</span></button>)}
