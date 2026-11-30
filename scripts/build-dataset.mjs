@@ -27,16 +27,21 @@ const eventName = (ov) => ov.replace(/\//g, " · ").replace(" Season", "");
 const sgById = new Map(sgRaw.rows.map((r) => [r.GameId, r]));
 const unknown = new Set();
 const games = [];
-let dropped = 0;
+let dropped = 0, mismatch = 0;
 for (const r of pbRaw.rows) {
   const sg = sgById.get(r.GameId);
-  if (!sg || !r.Team1 || !r.Team2 || !["1", "2"].includes(r.Winner)) { dropped++; continue; }
-  const bans = { blue: [1, 2, 3, 4, 5].map((i) => champ(r[`Team1Ban${i}`])), red: [1, 2, 3, 4, 5].map((i) => champ(r[`Team2Ban${i}`])) };
-  const picks = { blue: [1, 2, 3, 4, 5].map((i) => champ(r[`Team1Pick${i}`])), red: [1, 2, 3, 4, 5].map((i) => champ(r[`Team2Pick${i}`])) };
-  const pickRole = { blue: [1, 2, 3, 4, 5].map((i) => r[`Team1Role${i}`]), red: [1, 2, 3, 4, 5].map((i) => r[`Team2Role${i}`]) };
+  if (!sg || !r.Team1 || !r.Team2 || !sg.WinTeam) { dropped++; continue; }
+  // PicksAndBansS7 lists the match's teams in a fixed order; ScoreboardGames.Team1 is the blue side of this game.
+  let b, rd;
+  if (clean(sg.Team1) === clean(r.Team1) && clean(sg.Team2) === clean(r.Team2)) [b, rd] = [1, 2];
+  else if (clean(sg.Team1) === clean(r.Team2) && clean(sg.Team2) === clean(r.Team1)) [b, rd] = [2, 1];
+  else { dropped++; continue; }
+  const bans = { blue: [1, 2, 3, 4, 5].map((i) => champ(r[`Team${b}Ban${i}`])), red: [1, 2, 3, 4, 5].map((i) => champ(r[`Team${rd}Ban${i}`])) };
+  const picks = { blue: [1, 2, 3, 4, 5].map((i) => champ(r[`Team${b}Pick${i}`])), red: [1, 2, 3, 4, 5].map((i) => champ(r[`Team${rd}Pick${i}`])) };
+  const pickRole = { blue: [1, 2, 3, 4, 5].map((i) => r[`Team${b}Role${i}`]), red: [1, 2, 3, 4, 5].map((i) => r[`Team${rd}Role${i}`]) };
   if ([...picks.blue, ...picks.red].some((c) => !c)) { dropped++; continue; }
-  // Scoreboard: Team1 must be the same blue team; picks/players are listed in role order.
-  if (clean(sg.Team1) !== clean(r.Team1)) { dropped++; continue; }
+  // Sanity: the scoreboard's role-ordered picks must be the same five champions per side.
+  if ([...list(sg.Team1Picks)].sort().join() !== [...picks.blue].sort().join() || [...list(sg.Team2Picks)].sort().join() !== [...picks.red].sort().join()) { mismatch++; dropped++; continue; }
   const sbPicks = { blue: list(sg.Team1Picks), red: list(sg.Team2Picks) };
   const sbPlayers = { blue: list(sg.Team1Players), red: list(sg.Team2Players) };
   const actions = ORDER.map(([side, type, i]) => [side, type, (type === "ban" ? bans : picks)[side][i]]);
@@ -55,7 +60,7 @@ for (const r of pbRaw.rows) {
   games.push({
     id: r.GameId, match: r.MatchId, event: eventName(r.OverviewPage), page: r.OverviewPage, n: Number(r.N_GameInMatch) || 1,
     date: (sg.DateTime_UTC || sg["DateTime UTC"] || "").slice(0, 16), patch: sg.Patch || null,
-    blue: clean(r.Team1), red: clean(r.Team2), winner: r.Winner === "1" ? "blue" : "red",
+    blue: clean(sg.Team1), red: clean(sg.Team2), winner: clean(sg.WinTeam) === clean(sg.Team1) ? "blue" : "red",
     minutes: num(sg.Gamelength_Number ?? sg["Gamelength Number"]), actions, roster, obj: { blue: side(1), red: side(2) },
   });
 }
@@ -65,8 +70,8 @@ const events = [...new Set(games.map((g) => g.event))];
 const meta = {
   source: "Leaguepedia (lol.fandom.com) Cargo tables PicksAndBansS7 + ScoreboardGames",
   license: "CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/ ; attribution: Leaguepedia contributors",
-  championsSource: `Riot Games Data Dragon ${ver}`,
-  fetchedAt: pbRaw.fetchedAt, games: games.length, dropped, teams: teams.length, events,
+  championsSource: `Riot Games Data Dragon ${ver}`, ddragon: ver,
+  fetchedAt: pbRaw.fetchedAt, games: games.length, dropped, pickMismatch: mismatch, teams: teams.length, events,
   unknownChampionNames: [...unknown],
 };
 await mkdir("public/data", { recursive: true });

@@ -17,7 +17,7 @@ export interface Game {
 }
 export interface Champion { id: string; name: string; tags: string[] }
 export interface Dataset {
-  meta: { source: string; license: string; championsSource: string; fetchedAt: string; games: number; dropped: number;
+  meta: { source: string; license: string; championsSource: string; ddragon: string; fetchedAt: string; games: number; dropped: number;
     teams: number; events: string[]; unknownChampionNames: string[] };
   champions: Champion[];
   games: Game[];
