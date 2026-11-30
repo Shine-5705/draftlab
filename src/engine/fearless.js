@@ -15,7 +15,7 @@ export const DRAFT_ORDER = [
  * @typedef {"blue"|"red"} Side
  * @typedef {{ side: Side, type: "ban"|"pick", team: string, champion: string|null }} Action
  * @typedef {{ number: number, blue: string, red: string, decider: boolean, actions: Action[], winner: string|null }} Game
- * @typedef {{ teamA: string, teamB: string, bestOf: 1|3|5, mode: "hard"|"soft"|"none", resetFinalGame: boolean, games: Game[], current: Game|null }} Series
+ * @typedef {{ teamA: string, teamB: string, bestOf: number, mode: string, resetFinalGame: boolean, games: Game[], current: Game|null }} Series
  */
 
 /** Rule variants.
