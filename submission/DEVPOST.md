@@ -1,4 +1,4 @@
-# Devpost submission draft: DraftLab (NOT SUBMITTED)
+# Devpost submission draft: DraftLab (submitted 1 Dec 2026; this file now tracks proposed edits)
 
 Hackathon: Cloud9 x JetBrains: Sky's The Limit Hackathon 2026 — https://cloud9.devpost.com/
 Deadline: **12 Jan 2027, 11:00 AM PST = 13 Jan 2027, 12:30 AM IST**
@@ -11,7 +11,7 @@ Submit via "Enter a Submission" on the hackathon site (needs Shine's Devpost acc
 | Category | **Category 2 (LoL): Macro Scouting & Draft Management System** |
 | Code repository | https://github.com/Shine-5705/draftlab (public, MIT licence at the root) |
 | Working demo | https://shine-5705.github.io/draftlab/ |
-| Demo video (YouTube, public, under 3 min) | **TODO (Shine): upload `media/DraftLab_demo.mp4` (~2:3x, under 3 min) and paste the link** |
+| Demo video (YouTube, under 3 min) | Currently linked: the earlier 2:35 video (Unlisted). **Updated cut: `media/DraftLab_demo.mp4` (2:50, adds Series plan)**. To use it, upload it as a new Unlisted video and swap the link on Devpost, or keep the old one. |
 | JetBrains tool(s) used | WebStorm 2026.3 (code inspections, project config). Add Junie/Air only if actually used. |
 | Methodology write-up | Paste the section below; full version at https://github.com/Shine-5705/draftlab/blob/master/docs/METHODOLOGY.md |
 | Bonus: Best AI-Powered Workflow Story (optional) | https://github.com/Shine-5705/draftlab/blob/master/docs/AI_WORKFLOW.md |
@@ -41,6 +41,13 @@ games 3–5?**
 
   Example: Cloud9's comfort picks fall from 44% of picks in game 1 to 34% in game 3+. By game 3+, 1.5 of each
   player's top 3 are already burned on average. (Leaguepedia, 2026 games.)
+- **Series plan (new).** Budget each player's champion pool across a Bo3 or Bo5 before the match.
+  - Pick one champion per player per game from their real pool, which shows games and wins.
+  - The planner flags Fearless conflicts and ban risk (the opponent bans it in k/n games).
+  - Under hard Fearless it also flags champions the opponent often picks in earlier games and may burn first.
+  - It lists what's still in reserve for each player.
+  - Two auto-fill starting points (comfort first / save comfort) never reuse a champion.
+  - Export the plan as text or print it.
 - **Draft room.** Run a live Bo1, Bo3 or Bo5 under hard Fearless, soft Fearless or classic rules.
   - A deterministic rules engine tracks burned champions across games and blocks illegal picks.
   - The assistant shows what the opponent usually does at this exact step. In game 2 and game 3+ it switches to
@@ -65,7 +72,7 @@ There is deliberately **no invented win-probability model**.
     (`scripts/jetbrains-inspect.sh`).
   - The first pass found 9 issues, including unused exports, CSS problems and an untyped JS rules engine. We fixed
     them and added JSDoc types for the engine, and the TypeScript build then caught a real type mismatch.
-  - 2 known false positives remain. The reports are committed in `docs/jetbrains/`, alongside the shared `.idea`
+  - After the Series plan page was added, a later run flagged a comma expression, which we fixed. 4 known false positives remain (dynamic class names). The reports are committed in `docs/jetbrains/`, alongside the shared `.idea`
     run configurations (dev, test, Fearless validation) and `.junie/guidelines.md`.
 
 ### Challenges
@@ -79,7 +86,7 @@ There is deliberately **no invented win-probability model**.
 ### Accomplishments
 - 909/909 real pro games replay as legal under our hard Fearless engine.
 - Answers to both coaching questions in the brief, using only licensed public data.
-- 14 automated tests, CI-gated deploys and zero invented statistics.
+- 18 automated tests, CI-gated deploys and zero invented statistics.
 
 ### What we learned
 Fearless changes what scouting means: the useful question isn't just "what do they pick" but "what do they pick

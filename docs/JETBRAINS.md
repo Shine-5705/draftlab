@@ -18,7 +18,12 @@ The hackathon requires at least one JetBrains tool. This file describes exactly 
   resolve `a.type`, `a.team` and `a.champion`. JSDoc `@typedef`s were added for `Action`, `Game` and `Series`. The
   TypeScript build then checked the app's use of the engine against those types; that caught a mismatch, which was
   fixed (commit `ea07f78`).
-- **Latest run:** 2 findings, both the documented false positives. See [`jetbrains/inspection-latest/`](jetbrains/inspection-latest/).
+- **1 Dec 2026, after adding the Series plan page:** the inspector flagged a comma expression in `Plan.tsx`. It
+  was rewritten as a plain loop. It also flagged `.reused` and `.offPool` as unused, but those are false positives,
+  because the class is built from the issue kind (`issue ${i.kind}`).
+- **Latest run:** 4 findings, all documented false positives (`.lg`, `.wrap`, `.reused`, `.offPool`, all dynamic
+  class names). See [`jetbrains/inspection-latest/`](jetbrains/inspection-latest/). On a cold index the headless
+  inspector over-reports unused selectors, so we record a warm-index run.
 - `.idea/` also holds shared run configurations: `dev (vite)`, `test`, and `validate Fearless (909 games)`.
 
 ## Prepared but not yet done: Junie / JetBrains Air

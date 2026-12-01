@@ -1,2 +1,4 @@
 CssUnusedSymbol	src/index.css:57	Selector lg is never used
 CssUnusedSymbol	src/index.css:104	Selector wrap is never used
+CssUnusedSymbol	src/index.css:115	Selector reused is never used
+CssUnusedSymbol	src/index.css:116	Selector offPool is never used

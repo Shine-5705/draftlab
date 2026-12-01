@@ -23,4 +23,28 @@
   <language>CSS</language>
   <offset>7</offset>
   <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/src/index.css</file>
+  <line>115</line>
+  <module>draftlab</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/index.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector reused is never used</description>
+  <highlighted_element>.reused</highlighted_element>
+  <language>CSS</language>
+  <offset>6</offset>
+  <length>7</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/src/index.css</file>
+  <line>116</line>
+  <module>draftlab</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/index.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector offPool is never used</description>
+  <highlighted_element>.offPool</highlighted_element>
+  <language>CSS</language>
+  <offset>6</offset>
+  <length>8</length>
 </problem></problems>

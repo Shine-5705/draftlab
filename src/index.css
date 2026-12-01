@@ -104,3 +104,13 @@ tr:last-child td { border-bottom: 0; }
 .shift .wrap { white-space: normal; text-align: right; line-height: 1.35; }
 .cand:disabled { cursor: default; color: inherit; }
 .cand:not(:disabled):hover { border-color: var(--accent); }
+.plan { table-layout: fixed; min-width: 980px; }
+.plan th:first-child, .plan td:first-child { width: 150px; }
+.plan th:last-child, .plan td:last-child { width: 190px; }
+.plan td.cell { vertical-align: top; padding: 8px; }
+.plan td.cell select { width: 100%; margin-top: 6px; font-size: 12px; padding: 4px 6px; }
+.plan td.cell.warn { background: #fffaf2; }
+.plan td.cell.bad { background: var(--red-soft); }
+.issue { font-size: 11px; line-height: 1.35; margin-top: 6px; color: var(--warn); }
+.issue.reused { color: var(--red); font-weight: 600; }
+.issue.offPool { color: var(--muted); }

@@ -64,23 +64,24 @@ async def main():
         await cap("Fearless shift: how a team's draft changes from game 1 to game 3+. Cloud9's comfort picks drop from 44% to 34%."); await w(6500)
         await cap("By game 3+ an average of 1.5 of each Cloud9 player's top-3 champions are already burned."); await w(5000)
         await pg.evaluate("window.scrollBy({top: 640, behavior:'smooth'})"); await w(1000)
-        await cap("Pick priority, their bans, bans against them, first picks — each with k/n and Wilson intervals on win-loss."); await w(6000)
+        await cap("Pick priority, their bans, bans against them, first picks — each with k/n and Wilson intervals on win-loss."); await w(4500)
         await scroll_to(".denial", 160)
         await cap("Denial check: Cloud9 went 11-3 on Gnar, 4-4 when it was banned against them. Descriptive, sample sizes shown."); await w(6500)
         await scroll_to(".pools, .card:has(.pool-grid)", 120)
         await pg.evaluate("window.scrollBy({top: 500, behavior:'smooth'})"); await w(1000)
         await cap("Player pools, and what each player falls back to when a comfort pick is already burned."); await w(6000)
-        await pg.evaluate("window.scrollTo({top:0, behavior:'smooth'})"); await w(800)
-        await pg.locator("select").first.select_option(label=None, index=None, value=None) if False else None
-        sel = pg.locator("select[aria-label=Team]")
-        opts = await sel.evaluate("s => [...s.options].map(o => o.textContent)")
-        print(opts[:5])
-        tl = next((o for o in opts if o.startswith("Team Liquid")), opts[1])
-        await sel.select_option(label=tl); await w(800)
-        await cap("Switch opponent: Team Liquid. Filter to game 3+ only to see their late-series Fearless drafts."); await w(1500)
-        g3 = pg.get_by_role("button", name="Game 3+")
-        if await g3.count(): await g3.first.click()
-        await w(4500)
+        # 1b series plan (Fearless pool budgeting)
+        await cap(None); await pg.goto(BASE + "#plan"); await w(600)
+        await pg.evaluate("localStorage.removeItem('draftlab.plan.v1')"); await pg.reload(); await w(1500)
+        await pg.locator("select[aria-label=Opponent]").select_option(label="Team Liquid"); await w(500)
+        await cap("Series plan: budget each Cloud9 player's champion pool across a Bo5 before the match."); await w(4000)
+        await pg.get_by_role("button", name="Auto-fill: comfort first").click(); await w(600)
+        await cap("Auto-fill spreads each player's most-played champions across the series without reusing one. A starting point, not a prediction."); await w(5500)
+        cells = pg.locator("td.cell select")
+        await cells.nth(7).select_option(await cells.nth(0).input_value()); await w(600)
+        await cap("Plan a champion twice and the Fearless check flags both games. Warnings cite Liquid's real ban and pick counts."); await w(6500)
+        await pg.evaluate("window.scrollTo({top: document.body.scrollHeight, behavior:'smooth'})"); await w(900)
+        await cap("Under hard Fearless, Liquid's own picks burn champions for both teams, so their picks by series stage matter."); await w(5000)
         # 2 draft room
         await cap(None)
         await pg.goto(BASE + "#draft"); await w(800)
@@ -92,7 +93,7 @@ async def main():
         await pg.get_by_role("button", name="Cloud9 blue").click(); await w(1200)
         await cap("The assistant shows what Liquid usually does at this exact step, ban targets, and Cloud9's remaining pools."); await w(5000)
         for i in range(20):
-            await pg.evaluate("window.draftStep()"); await w(650)
+            await pg.evaluate("window.draftStep()"); await w(560)
             if i == 6: await cap("Suggestions come only from each team's real drafts — no invented win probabilities.")
         await w(1200)
         await cap("Draft complete. Record the winner and move to game 2."); await w(2500)
@@ -122,7 +123,7 @@ async def main():
         await pg.goto("about:blank"); await pg.set_content(CARD % """<div style="font-size:34px;font-weight:650;margin-bottom:18px">Built with JetBrains WebStorm</div>
 <ul style="font-size:22px;line-height:1.7;color:#333;padding-left:24px">
 <li>WebStorm 2026.3 code inspections, run headlessly with the committed <code>.idea</code> profile (<code>scripts/jetbrains-inspect.sh</code>)</li>
-<li>First run: 9 findings → fixed unused exports, CSS, JSDoc types → 2 left (documented false positives)</li>
+<li>First run: 9 findings → fixed unused exports, CSS, JSDoc types → latest run documented in docs/jetbrains</li>
 <li>Shared <code>.idea</code> run configurations: dev, test, Fearless validation</li>
 <li><code>.junie/guidelines.md</code>: data and no-invented-stats rules for agent work</li></ul>
 <div style="margin-top:18px;font-size:19px;color:#666">Details and reports: docs/JETBRAINS.md and docs/jetbrains/ in the repo</div>""")

@@ -49,13 +49,33 @@
     share of its main player's games), which pushes one-trick dependencies up.
   - *Our pools:* our players' champions for roles we still need, excluding burned and taken champions.
 
+## 4b. Series plan (`src/lib/plan.ts`)
+- A plan is one champion per starter per game. Starters are the player with the most games in each role in scope.
+- **Fearless conflict:** our team can play a champion once per series under both hard and soft Fearless, so a
+  champion planned in two cells flags both cells.
+- **Ban risk:** the opponent banned the champion in k/n of their games in scope. A share of 25% or more is flagged.
+- **May be burned first (hard Fearless only):** for a cell in game g ≥ 2, we look at the opponent's picks in the
+  earlier stages (their game-1 drafts, and for game 3+ also their game-2 drafts). A champion they picked in 15% or
+  more of those drafts is flagged, because their pick would burn it for both teams.
+- **Off-pool:** the player has no games on that champion in the sample. This is informational.
+- **Auto-fill** is a starting point, not a recommendation. Each player gets their most-played champions (2+ games)
+  that the opponent bans in under 25% of games, one per game, with no champion reused team-wide. Players with the
+  smallest pools choose first. *Comfort first* puts the most-played champion in game 1, and *save comfort* puts it
+  in the last game. Which of the two is right is a coaching decision, and DraftLab doesn't score it.
+- Tests (`test/plan.test.ts`) check that:
+  - the ban and pick counts equal the analytics module's;
+  - conflicts flag both cells;
+  - opponent-burn warnings only appear under hard Fearless after game 1;
+  - auto-fill never reuses a champion, never picks a ban-risk champion and stays inside each pool, for three team
+    pairings and both strategies.
+
 ## 5. What we deliberately don't do
 - No win-probability or "draft score" model. With only tens of games per team in a scope, such a model would look
   precise without being reliable. Coaches get the counts and decide.
 - No GRID data, scraped video or private data.
 
 ## 6. Tests and CI
-- `node --test` (13 tests) covers two areas:
+- `node --test` (18 tests) covers three areas (the third is the series planner, see 4b):
   - Engine: draft order, hard and soft burning, legality within a game, series end and final-game reset, undo.
   - Analytics on the real dataset: 20 actions and 10 picks per game, no duplicate champion within a game,
     side/game-number filters, pick counting, burned-before, predictions that never suggest an unavailable champion,

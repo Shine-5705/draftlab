@@ -4,9 +4,10 @@ import Scout from "./pages/Scout.tsx";
 import Draft from "./pages/Draft.tsx";
 import Series from "./pages/Series.tsx";
 import Method from "./pages/Method.tsx";
+import Plan from "./pages/Plan.tsx";
 
-type Tab = "scout" | "draft" | "series" | "method";
-const TABS: [Tab, string][] = [["scout", "Scouting"], ["draft", "Draft room"], ["series", "Series replay"], ["method", "Data & method"]];
+type Tab = "scout" | "plan" | "draft" | "series" | "method";
+const TABS: [Tab, string][] = [["scout", "Scouting"], ["plan", "Series plan"], ["draft", "Draft room"], ["series", "Series replay"], ["method", "Data & method"]];
 
 function Shell() {
   const { ds } = useData();
@@ -28,6 +29,7 @@ function Shell() {
       <span className="badge"><span className="dot" />{ds.meta.games} pro games · data {ds.meta.fetchedAt.slice(0, 10)}</span>
     </div></header>
     {tab === "scout" && <Scout team={team} setTeam={setTeam} openSeries={(m) => { setMatch(m); setTab("series"); }} />}
+    {tab === "plan" && <Plan defaultTeam={team} />}
     {tab === "draft" && <Draft defaultTeam={team} />}
     {tab === "series" && <Series team={team} setTeam={setTeam} match={match} setMatch={setMatch} />}
     {tab === "method" && <Method />}

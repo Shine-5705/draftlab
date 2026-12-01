@@ -3,7 +3,7 @@
 **A Fearless draft room and opponent-scouting tool for League of Legends coaches.**
 Built for the Cloud9 x JetBrains hackathon, Category 2: Macro Scouting & Draft Management.
 
-**Live:** https://shine-5705.github.io/draftlab/ · **Demo video:** [`media/DraftLab_demo.mp4`](media/DraftLab_demo.mp4) (2:35, captioned)
+**Live:** https://shine-5705.github.io/draftlab/ · **Demo video:** [`media/DraftLab_demo.mp4`](media/DraftLab_demo.mp4) (2:50, captioned)
 
 **Deck:** [`pitch/DraftLab_deck.pdf`](pitch/DraftLab_deck.pdf) · **Submission draft:** [`submission/DEVPOST.md`](submission/DEVPOST.md)
 
@@ -26,11 +26,14 @@ DraftLab answers the two coaching questions in the category brief using 909 real
 | Page | What it does |
 |---|---|
 | **Scouting** | Pick a team, events, side and game number. You get key findings, the Fearless shift table, pick priority, their bans, bans against them, first picks (B1 and R1/R2), a *denial check* (their record when they picked a key champion, when it was banned against them, and otherwise, with sample sizes), macro wins vs losses, player pools, comfort fallbacks (what a player played when a top-3 champion was burned) and a series list. There is also a print-friendly prep sheet. |
+| **Series plan** (new, 1 Dec) | Budget each player's champion pool across a Bo3/Bo5 *before* the match, the step Fearless makes hardest. One champion per player per game, picked from their real pool (games and wins shown) or any champion. The planner flags Fearless conflicts (a champion planned twice), ban risk (the opponent bans it in ≥ 25% of their games, shown as k/n) and, under hard Fearless, champions the opponent often picks in earlier games and may burn first (≥ 15% of their game-1 or game-2 drafts). It lists what's still in reserve per player and offers two auto-fill starting points (comfort first / save comfort) that never reuse a champion. Export as text or print. |
 | **Draft room** | Run a live Bo1/Bo3/Bo5 under hard Fearless, soft Fearless or classic rules. The rules engine tracks burned champions across games and blocks illegal picks. Assistant cards show what the opponent usually does at this step, ban targets and your players' remaining pools. In game 2 and game 3+, predictions use the opponent's drafts from that point of a series when n ≥ 8. Undo is supported, and the series is saved in your browser. |
 | **Series replay** | Step through any real series action by action. It shows what was burned before each game, scoreboard objectives, and whether each game is legal under hard Fearless. |
 | **Data & method** | Shows the source, licence, validation results, method and limits. |
 
 ![Draft room](docs/screenshots/draft.png)
+
+![Series plan](docs/screenshots/plan.png)
 
 ## Data (public, licensed, no GRID)
 
