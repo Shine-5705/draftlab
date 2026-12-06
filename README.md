@@ -27,7 +27,7 @@ DraftLab answers the two coaching questions in the category brief using 909 real
 |---|---|
 | **Scouting** | Pick a team, events, side and game number. You get key findings, the Fearless shift table, pick priority, their bans, bans against them, first picks (B1 and R1/R2), a *denial check* (their record when they picked a key champion, when it was banned against them, and otherwise, with sample sizes), macro wins vs losses, player pools, comfort fallbacks (what a player played when a top-3 champion was burned) and a series list. There is also a print-friendly prep sheet. |
 | **Series plan** (new, 1 Dec) | Budget each player's champion pool across a Bo3/Bo5 *before* the match, the step Fearless makes hardest. One champion per player per game, picked from their real pool (games and wins shown) or any champion. The planner flags Fearless conflicts (a champion planned twice), ban risk (the opponent bans it in ≥ 25% of their games, shown as k/n) and, under hard Fearless, champions the opponent often picks in earlier games and may burn first (≥ 15% of their game-1 or game-2 drafts). It lists what's still in reserve per player and offers two auto-fill starting points (comfort first / save comfort) that never reuse a champion. Export as text or print. |
-| **Draft room** | Run a live Bo1/Bo3/Bo5 under hard Fearless, soft Fearless or classic rules. The rules engine tracks burned champions across games and blocks illegal picks. Assistant cards show what the opponent usually does at this step, ban targets and your players' remaining pools. In game 2 and game 3+, predictions use the opponent's drafts from that point of a series when n ≥ 8. Undo is supported, and the series is saved in your browser. |
+| **Draft room** | Run a live Bo1/Bo3/Bo5 under hard Fearless, soft Fearless or classic rules. The rules engine tracks burned champions across games and blocks illegal picks. A backtested **Model** card ranks the likeliest next ban or pick for whichever team acts, with reasons. Assistant cards show what the opponent usually does at this step, ban targets and your players' remaining pools. In game 2 and game 3+, predictions use the opponent's drafts from that point of a series when n ≥ 8. Undo is supported, and the series is saved in your browser. |
 | **Series replay** | Step through any real series action by action. It shows what was burned before each game, scoreboard objectives, and whether each game is legal under hard Fearless. |
 | **Data & method** | Shows the source, licence, validation results, method and limits. |
 
@@ -54,7 +54,33 @@ DraftLab answers the two coaching questions in the category brief using 909 real
   shows the check can fail; it is not trivially true.
 - CI (`.github/workflows/ci.yml`) runs the unit tests and this replay, and requires 909/909, before every deploy.
 
-Nothing is modelled or predicted beyond counting. DraftLab has no win-probability model, by design.
+Scouting numbers are counts. The one model, the next-action predictor below, is backtested; DraftLab has no win-probability model, by design.
+
+## Next pick/ban predictor (backtested)
+
+The draft room's **Model** card ranks every legal champion for the next ban or pick, for whichever team acts, with the
+two signals that set each option apart. It is a softmax regression (one weight vector per draft phase) over 12 signals:
+recent pro meta, the acting team's habits, its current players' pools in the roles it still needs, the opponent's pools
+and open roles, what gets banned against the opponent, and bans repeated across the series (`src/lib/predict.ts`).
+
+`npm run backtest` rebuilds the table from real drafts. Protocol: rolling-origin walk-forward over 5 time folds (2026);
+weights are fitted only on series that start before each cutoff and tested on series that start in the next window
+(a series is never split); every feature uses strictly earlier games; every ranker sees the same legal candidates
+(no reuse within a game, no Fearless-burned champions). Brackets are 95% intervals from a series-level bootstrap.
+**N = 13,597 held-out actions in 270 series.**
+
+| Ranker | Top-1 | Top-3 | Top-5 |
+|---|---|---|---|
+| **DraftLab model** | 17.1% [16.4–17.7] | 38% [37.2–39] | 51.6% [50.8–52.6] |
+| Most popular (all earlier games) | 5.4% [4.9–5.7] | 15.3% [14.6–15.9] | 22.8% [21.8–23.4] |
+| Most popular, recency-weighted | 9.5% [9.1–10.1] | 22.2% [21.5–23.1] | 31.5% [30.7–32.6] |
+| Role-aware popularity | 7.9% [7.4–8.4] | 21.8% [21.2–22.6] | 31.9% [30.9–32.6] |
+| Role-aware, recency-weighted | 12.6% [12.1–13.2] | 29.3% [28.4–30.6] | 41.3% [40.5–42.7] |
+
+Per-fold results, slices (bans, picks, game 1 / 2 / 3+) and an ablation with 4,522 extra public Leaguepedia drafts are
+in [`public/data/backtest.json`](public/data/backtest.json) and on the *Data & method* page ("For judges").
+The model predicts what a team will do, not what it should do; there is still no win-probability model.
+
 
 ## Built with JetBrains WebStorm
 
@@ -72,6 +98,7 @@ See [`docs/JETBRAINS.md`](docs/JETBRAINS.md) for the details. In short:
 npm ci
 npm test            # engine + analytics + dataset tests (node --test)
 npm run validate    # Fearless replay of all 909 games
+npm run backtest    # walk-forward predictor backtest -> public/data/backtest.json (~2.5 min)
 npm run dev         # http://localhost:5173/draftlab/
 # refresh data (rate-limited, ~10 min):
 npm run data:fetch && npm run data:build && npm run validate

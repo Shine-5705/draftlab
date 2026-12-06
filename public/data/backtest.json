@@ -1,0 +1,592 @@
+{
+ "generatedAt": "2026-12-06T08:15:29.835Z",
+ "extraContext": false,
+ "extraFiles": [],
+ "extraDrafts": 0,
+ "evalDataset": "909 games (Leaguepedia (lol.fandom.com) Cargo tables PicksAndBansS7 + ScoreboardGames)",
+ "candidates": "all legal champions (not used earlier in the game, not Fearless-burned)",
+ "protocol": "rolling-origin walk-forward; weights fitted only on series that start before the cutoff; tested on series starting in the next window; features use strictly earlier games only",
+ "baselines": {
+  "mostPopular": "rank by how often the champion was picked (for picks) or banned (for bans) in all earlier games",
+  "recentPopular": "rank by recency-weighted pick (or ban) count, 60-day half-life",
+  "roleAwarePopular": "most popular x probability the champion fits a role still open for the team that would play it (picks: acting team; bans: opponent)",
+  "recentRoleAware": "recent popularity x the same role fit"
+ },
+ "folds": [
+  {
+   "fold": 1,
+   "train": "series before 2026-01-01",
+   "test": "2026-01-01 to 2026-04-01",
+   "trainActions": 4578,
+   "testActions": 1560,
+   "testSeries": 27,
+   "testGames": 78,
+   "trainLastSeriesStart": "2025-09-28T20:16",
+   "testFirstSeriesStart": "2026-01-24T21:24",
+   "top1": {
+    "model": 17.4,
+    "mostPopular": 3,
+    "recentPopular": 7.4,
+    "roleAwarePopular": 6.3,
+    "recentRoleAware": 12
+   },
+   "top3": {
+    "model": 39.9,
+    "mostPopular": 13.7,
+    "recentPopular": 20.6,
+    "roleAwarePopular": 19.4,
+    "recentRoleAware": 28.4
+   },
+   "top5": {
+    "model": 52.9,
+    "mostPopular": 21.2,
+    "recentPopular": 29.5,
+    "roleAwarePopular": 29.8,
+    "recentRoleAware": 39.9
+   }
+  },
+  {
+   "fold": 2,
+   "train": "series before 2026-04-01",
+   "test": "2026-04-01 to 2026-05-15",
+   "trainActions": 6138,
+   "testActions": 3459,
+   "testSeries": 73,
+   "testGames": 173,
+   "trainLastSeriesStart": "2026-03-08T19:11",
+   "testFirstSeriesStart": "2026-04-04T20:17",
+   "top1": {
+    "model": 17.5,
+    "mostPopular": 7.1,
+    "recentPopular": 11.2,
+    "roleAwarePopular": 9.6,
+    "recentRoleAware": 14.6
+   },
+   "top3": {
+    "model": 39.1,
+    "mostPopular": 15,
+    "recentPopular": 25.6,
+    "roleAwarePopular": 22.4,
+    "recentRoleAware": 33.2
+   },
+   "top5": {
+    "model": 53.5,
+    "mostPopular": 21.6,
+    "recentPopular": 35.4,
+    "roleAwarePopular": 32.4,
+    "recentRoleAware": 46.1
+   }
+  },
+  {
+   "fold": 3,
+   "train": "series before 2026-05-15",
+   "test": "2026-05-15 to 2026-07-01",
+   "trainActions": 9597,
+   "testActions": 2419,
+   "testSeries": 43,
+   "testGames": 121,
+   "trainLastSeriesStart": "2026-05-14T16:54",
+   "testFirstSeriesStart": "2026-05-15T15:03",
+   "top1": {
+    "model": 16.9,
+    "mostPopular": 7.1,
+    "recentPopular": 11.2,
+    "roleAwarePopular": 10,
+    "recentRoleAware": 14.6
+   },
+   "top3": {
+    "model": 37.9,
+    "mostPopular": 18.5,
+    "recentPopular": 24.4,
+    "roleAwarePopular": 24.9,
+    "recentRoleAware": 31
+   },
+   "top5": {
+    "model": 51.4,
+    "mostPopular": 26.1,
+    "recentPopular": 34.3,
+    "roleAwarePopular": 34.4,
+    "recentRoleAware": 43.9
+   }
+  },
+  {
+   "fold": 4,
+   "train": "series before 2026-07-01",
+   "test": "2026-07-01 to 2026-09-01",
+   "trainActions": 12016,
+   "testActions": 3259,
+   "testSeries": 67,
+   "testGames": 163,
+   "trainLastSeriesStart": "2026-06-30T08:09",
+   "testFirstSeriesStart": "2026-07-01T08:10",
+   "top1": {
+    "model": 15.6,
+    "mostPopular": 4.3,
+    "recentPopular": 7.5,
+    "roleAwarePopular": 6.2,
+    "recentRoleAware": 9.8
+   },
+   "top3": {
+    "model": 35,
+    "mostPopular": 14.6,
+    "recentPopular": 18,
+    "roleAwarePopular": 21,
+    "recentRoleAware": 24.8
+   },
+   "top5": {
+    "model": 47.8,
+    "mostPopular": 23.1,
+    "recentPopular": 27.4,
+    "roleAwarePopular": 31.7,
+    "recentRoleAware": 36.2
+   }
+  },
+  {
+   "fold": 5,
+   "train": "series before 2026-09-01",
+   "test": "2026-09-01 to 2026-12-01",
+   "trainActions": 15275,
+   "testActions": 2900,
+   "testSeries": 60,
+   "testGames": 145,
+   "trainLastSeriesStart": "2026-08-30T21:57",
+   "testFirstSeriesStart": "2026-09-05T20:10",
+   "top1": {
+    "model": 18.2,
+    "mostPopular": 4.4,
+    "recentPopular": 9.7,
+    "roleAwarePopular": 7.1,
+    "recentRoleAware": 12.2
+   },
+   "top3": {
+    "model": 39.3,
+    "mostPopular": 14.3,
+    "recentPopular": 21.7,
+    "roleAwarePopular": 20.7,
+    "recentRoleAware": 28.7
+   },
+   "top5": {
+    "model": 52.8,
+    "mostPopular": 22.1,
+    "recentPopular": 29.9,
+    "roleAwarePopular": 30.7,
+    "recentRoleAware": 40.1
+   }
+  }
+ ],
+ "summary": {
+  "N": 13597,
+  "series": 270,
+  "top1": {
+   "model": {
+    "pooled": 17.1,
+    "ci95": [
+     16.4,
+     17.7
+    ],
+    "foldMean": 17.1,
+    "foldSd": 1,
+    "foldMin": 15.6,
+    "foldMax": 18.2
+   },
+   "mostPopular": {
+    "pooled": 5.4,
+    "ci95": [
+     4.9,
+     5.7
+    ],
+    "foldMean": 5.2,
+    "foldSd": 1.8,
+    "foldMin": 3,
+    "foldMax": 7.1
+   },
+   "recentPopular": {
+    "pooled": 9.5,
+    "ci95": [
+     9.1,
+     10.1
+    ],
+    "foldMean": 9.4,
+    "foldSd": 1.9,
+    "foldMin": 7.4,
+    "foldMax": 11.2
+   },
+   "roleAwarePopular": {
+    "pooled": 7.9,
+    "ci95": [
+     7.4,
+     8.4
+    ],
+    "foldMean": 7.8,
+    "foldSd": 1.8,
+    "foldMin": 6.2,
+    "foldMax": 10
+   },
+   "recentRoleAware": {
+    "pooled": 12.6,
+    "ci95": [
+     12.1,
+     13.2
+    ],
+    "foldMean": 12.6,
+    "foldSd": 2,
+    "foldMin": 9.8,
+    "foldMax": 14.6
+   }
+  },
+  "top3": {
+   "model": {
+    "pooled": 38,
+    "ci95": [
+     37.2,
+     39
+    ],
+    "foldMean": 38.2,
+    "foldSd": 2,
+    "foldMin": 35,
+    "foldMax": 39.9
+   },
+   "mostPopular": {
+    "pooled": 15.3,
+    "ci95": [
+     14.6,
+     15.9
+    ],
+    "foldMean": 15.2,
+    "foldSd": 1.9,
+    "foldMin": 13.7,
+    "foldMax": 18.5
+   },
+   "recentPopular": {
+    "pooled": 22.2,
+    "ci95": [
+     21.5,
+     23.1
+    ],
+    "foldMean": 22.1,
+    "foldSd": 3,
+    "foldMin": 18,
+    "foldMax": 25.6
+   },
+   "roleAwarePopular": {
+    "pooled": 21.8,
+    "ci95": [
+     21.2,
+     22.6
+    ],
+    "foldMean": 21.7,
+    "foldSd": 2.1,
+    "foldMin": 19.4,
+    "foldMax": 24.9
+   },
+   "recentRoleAware": {
+    "pooled": 29.3,
+    "ci95": [
+     28.4,
+     30.6
+    ],
+    "foldMean": 29.2,
+    "foldSd": 3.1,
+    "foldMin": 24.8,
+    "foldMax": 33.2
+   }
+  },
+  "top5": {
+   "model": {
+    "pooled": 51.6,
+    "ci95": [
+     50.8,
+     52.6
+    ],
+    "foldMean": 51.7,
+    "foldSd": 2.3,
+    "foldMin": 47.8,
+    "foldMax": 53.5
+   },
+   "mostPopular": {
+    "pooled": 22.8,
+    "ci95": [
+     21.8,
+     23.4
+    ],
+    "foldMean": 22.8,
+    "foldSd": 2,
+    "foldMin": 21.2,
+    "foldMax": 26.1
+   },
+   "recentPopular": {
+    "pooled": 31.5,
+    "ci95": [
+     30.7,
+     32.6
+    ],
+    "foldMean": 31.3,
+    "foldSd": 3.4,
+    "foldMin": 27.4,
+    "foldMax": 35.4
+   },
+   "roleAwarePopular": {
+    "pooled": 31.9,
+    "ci95": [
+     30.9,
+     32.6
+    ],
+    "foldMean": 31.8,
+    "foldSd": 1.8,
+    "foldMin": 29.8,
+    "foldMax": 34.4
+   },
+   "recentRoleAware": {
+    "pooled": 41.3,
+    "ci95": [
+     40.5,
+     42.7
+    ],
+    "foldMean": 41.2,
+    "foldSd": 3.8,
+    "foldMin": 36.2,
+    "foldMax": 46.1
+   }
+  }
+ },
+ "slices": [
+  {
+   "slice": "Bans",
+   "N": 6797,
+   "top1": {
+    "model": 19.7,
+    "mostPopular": 5.7,
+    "recentPopular": 11.7,
+    "roleAwarePopular": 7.5,
+    "recentRoleAware": 14
+   },
+   "top3": {
+    "model": 42.8,
+    "mostPopular": 17.5,
+    "recentPopular": 27.2,
+    "roleAwarePopular": 22.4,
+    "recentRoleAware": 32.6
+   },
+   "top5": {
+    "model": 56.1,
+    "mostPopular": 25.7,
+    "recentPopular": 37.7,
+    "roleAwarePopular": 31.9,
+    "recentRoleAware": 45.1
+   }
+  },
+  {
+   "slice": "Picks",
+   "N": 6800,
+   "top1": {
+    "model": 14.5,
+    "mostPopular": 5.1,
+    "recentPopular": 7.3,
+    "roleAwarePopular": 8.4,
+    "recentRoleAware": 11.3
+   },
+   "top3": {
+    "model": 33.3,
+    "mostPopular": 13,
+    "recentPopular": 17.2,
+    "roleAwarePopular": 21.2,
+    "recentRoleAware": 25.9
+   },
+   "top5": {
+    "model": 47,
+    "mostPopular": 19.9,
+    "recentPopular": 25.2,
+    "roleAwarePopular": 31.9,
+    "recentRoleAware": 37.6
+   }
+  },
+  {
+   "slice": "Game 1 of series",
+   "N": 5400,
+   "top1": {
+    "model": 15,
+    "mostPopular": 4.9,
+    "recentPopular": 9.5,
+    "roleAwarePopular": 7.5,
+    "recentRoleAware": 12.9
+   },
+   "top3": {
+    "model": 34.3,
+    "mostPopular": 14.8,
+    "recentPopular": 21.4,
+    "roleAwarePopular": 21.2,
+    "recentRoleAware": 28.2
+   },
+   "top5": {
+    "model": 48.1,
+    "mostPopular": 21.8,
+    "recentPopular": 29.3,
+    "roleAwarePopular": 30.9,
+    "recentRoleAware": 39.4
+   }
+  },
+  {
+   "slice": "Game 2",
+   "N": 4737,
+   "top1": {
+    "model": 17.5,
+    "mostPopular": 5.7,
+    "recentPopular": 9.7,
+    "roleAwarePopular": 8.1,
+    "recentRoleAware": 12.9
+   },
+   "top3": {
+    "model": 39.8,
+    "mostPopular": 15.4,
+    "recentPopular": 23.2,
+    "roleAwarePopular": 22.1,
+    "recentRoleAware": 30.5
+   },
+   "top5": {
+    "model": 53.4,
+    "mostPopular": 23.2,
+    "recentPopular": 33.3,
+    "roleAwarePopular": 32.3,
+    "recentRoleAware": 42.7
+   }
+  },
+  {
+   "slice": "Game 3+",
+   "N": 3460,
+   "top1": {
+    "model": 19.8,
+    "mostPopular": 5.8,
+    "recentPopular": 9.3,
+    "roleAwarePopular": 8.3,
+    "recentRoleAware": 11.7
+   },
+   "top3": {
+    "model": 41.6,
+    "mostPopular": 15.8,
+    "recentPopular": 21.9,
+    "roleAwarePopular": 22.3,
+    "recentRoleAware": 29.2
+   },
+   "top5": {
+    "model": 54.5,
+    "mostPopular": 23.8,
+    "recentPopular": 32.3,
+    "roleAwarePopular": 33,
+    "recentRoleAware": 42.5
+   }
+  }
+ ],
+ "features": [
+  "log global rate (this action type, 60d)",
+  "log global rate (this phase, 60d)",
+  "log global rate (14d)",
+  "log team rate (this action type)",
+  "log roster pool, open roles",
+  "log role fit (acting team's open roles)",
+  "log opponent roster pool, open roles",
+  "log role fit (opponent's open roles)",
+  "log banned-against-opponent rate",
+  "banned by acting team earlier in series",
+  "banned by opponent earlier in series",
+  "log games seen (any role)"
+ ],
+ "weights": {
+  "ban1": [
+   -0.7225,
+   0.5519,
+   1.0991,
+   0.1251,
+   -0.3712,
+   0,
+   0.8714,
+   0,
+   0.1238,
+   0.7786,
+   0.329,
+   -0.1212
+  ],
+  "pick1": [
+   -0.5394,
+   0.9003,
+   0.8868,
+   0.0539,
+   0.5031,
+   0.9569,
+   0.1151,
+   -0.1969,
+   0.0578,
+   0.5348,
+   0.6222,
+   -0.4191
+  ],
+  "ban2": [
+   -0.072,
+   0.1615,
+   0.5556,
+   0.0545,
+   -0.2033,
+   -0.0779,
+   0.6108,
+   0.7654,
+   0.0523,
+   0.2968,
+   0.0111,
+   0.1821
+  ],
+  "pick2": [
+   -0.0635,
+   0.0699,
+   0.5487,
+   0.0468,
+   0.3983,
+   0.7302,
+   0.095,
+   -0.0521,
+   0.0255,
+   0.164,
+   0.1577,
+   0.3078
+  ]
+ },
+ "ablations": [
+  {
+   "name": "Add 4,522 extra public Leaguepedia drafts (LCK, LEC, LPL, LCP, LTA South, CBLOL, 2025 internationals) as feature context only",
+   "command": "node scripts/fetch-extra.mjs && node scripts/backtest.ts",
+   "N": 13597,
+   "top1": {
+    "pooled": 16.9,
+    "ci95": [
+     16.2,
+     17.8
+    ],
+    "foldMean": 16.9,
+    "foldSd": 1,
+    "foldMin": 15.6,
+    "foldMax": 18
+   },
+   "top3": {
+    "pooled": 38.5,
+    "ci95": [
+     37.7,
+     39.6
+    ],
+    "foldMean": 38.7,
+    "foldSd": 2,
+    "foldMin": 35.2,
+    "foldMax": 39.8
+   },
+   "top5": {
+    "pooled": 52.2,
+    "ci95": [
+     51.4,
+     53.4
+    ],
+    "foldMean": 52.4,
+    "foldSd": 2.9,
+    "foldMin": 47.3,
+    "foldMax": 54.7
+   },
+   "note": "Small gain with overlapping 95% intervals, so the app ships the simpler model trained on DraftLab's own dataset only."
+  }
+ ]
+}

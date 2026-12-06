@@ -4,6 +4,7 @@ import { useData } from "../ui/data.tsx";
 import { Card, Champ, Seg, short } from "../ui/bits.tsx";
 import { SCOPES, eventsFor } from "../ui/filters.ts";
 import * as A from "../lib/analytics.ts";
+import * as P from "../lib/predict.ts";
 import { ROLES, type Role, type Side } from "../lib/types.ts";
 
 type Series = ReturnType<typeof F.newSeries> & { games: any[]; current: any };
@@ -19,7 +20,7 @@ function openRolesFor(picks: string[], roles: Map<string, Map<Role, number>>): S
 }
 
 export default function Draft({ defaultTeam }: { defaultTeam: string }) {
-  const { ds, roles } = useData();
+  const { ds, roles, predictor, backtest } = useData();
   const [scope, setScope] = useState("2026");
   const events = useMemo(() => eventsFor(ds, scope), [ds, scope]);
   const teams = useMemo(() => A.teamsByGames(ds).filter(([t]) => A.teamGames(ds, t, { events }).length >= 5).map(([t]) => t), [ds, events]);
@@ -80,6 +81,22 @@ export default function Draft({ defaultTeam }: { defaultTeam: string }) {
       unavailable,
     };
   }, [s, next?.index, oppTg, ourTg]); // eslint-disable-line
+
+  // Backtested model: ranks every legal champion for whoever acts next (see Data & method > For judges).
+  const model = useMemo(() => {
+    if (!s || !next || !predictor || !g) return null;
+    const toRec = (x: any) => ({ blue: x.blue, red: x.red, actions: x.actions.map((a: any) => a.champion ?? null) });
+    const earlier = s.games.map(toRec);
+    const cur = { t: predictor.tNow, ...toRec(g) };
+    const x = P.ctxFor(cur, next.index, earlier);
+    const burnA = F.burnedFor(s, s.teamA), burnB = F.burnedFor(s, s.teamB);
+    // picks: not burned for the acting team; bans: drop champions neither team can pick any more
+    const burned = next.type === "pick" ? F.burnedFor(s, next.team) : new Set([...burnA].filter((c) => burnB.has(c)));
+    const cands = P.legal(champs, taken, burned);
+    return { team: next.team as string, type: next.type as string, list: P.suggest(predictor.st, predictor.w, x, cands, 5), n: cands.length };
+  }, [s, next?.index, predictor]); // eslint-disable-line
+  const top5 = backtest?.summary?.top5;
+  const bestBase = top5 ? Math.max(top5.mostPopular.pooled, top5.recentPopular.pooled, top5.roleAwarePopular.pooled, top5.recentRoleAware.pooled) : null;
 
   const pool = champs.filter((c) => c.toLowerCase().includes(q.toLowerCase()) && (roleF === "All" || A.mainRole(roles, c) === roleF));
 
@@ -155,6 +172,13 @@ export default function Draft({ defaultTeam }: { defaultTeam: string }) {
           </div>
           <Side side="red" />
         </div>}
+        {g && model && <div style={{ marginTop: 16 }}><Card title={`Model: likely next ${model.type} by ${short(model.team)}`}
+          note={top5 ? <>backtested top-5 {top5.model.pooled}% vs {bestBase}% best baseline · N={backtest!.summary.N.toLocaleString()} held-out actions · <a href="#method" onClick={() => { location.hash = "method"; }}>method</a></> : null}>
+          <div className="model-row">{model.list.map((c, i) => <button key={c.champion} className="cand model-cand" onClick={() => act(c.champion)} title={`Enter ${c.champion}`}>
+            <span className="rank">{i + 1}</span><Champ name={c.champion} sub={<span className="why">{c.reasons.join(" · ") || "similar to the other top options"}</span>} />
+            <span className="spacer" /><b className="num">{Math.round(c.p * 100)}%</b></button>)}</div>
+          <div className="small faint">Probabilities are the model's share among {model.n} legal champions. Click to enter that {model.type}. Signals use only drafts before this one; Fearless-burned champions are excluded.</div>
+        </Card></div>}
         {g && assist && <div className="grid g3" style={{ marginTop: 16 }}>
           <Card title={`${short(them)} — likely ${assist.type === "ban" ? "bans" : "picks"} now`} note={assist.sampleNote}>
             <div className="assist">{assist.predicted.length === 0 ? <div className="empty small">No history for this phase.</div> :

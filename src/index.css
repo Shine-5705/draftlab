@@ -114,3 +114,10 @@ tr:last-child td { border-bottom: 0; }
 .issue { font-size: 11px; line-height: 1.35; margin-top: 6px; color: var(--warn); }
 .issue.reused { color: var(--red); font-weight: 600; }
 .issue.offPool { color: var(--muted); }
+.model-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px; margin-bottom: 6px; }
+.model-cand { margin-bottom: 0; }
+.model-cand .rank { width: 18px; color: var(--muted); font-size: 12px; text-align: center; }
+.tbl-bt { width: 100%; border-collapse: collapse; font-size: 13px; margin: 8px 0 14px; }
+.tbl-bt th, .tbl-bt td { padding: 5px 8px; border-bottom: 1px solid var(--line2); text-align: right; white-space: nowrap; }
+.tbl-bt th:first-child, .tbl-bt td:first-child { text-align: left; }
+.tbl-bt tr.hl td { font-weight: 600; background: var(--line2); }

@@ -69,6 +69,27 @@
   - auto-fill never reuses a champion, never picks a ban-risk champion and stays inside each pool, for three team
     pairings and both strategies.
 
+## 4c. Next-action predictor (`src/lib/predict.ts`, `scripts/backtest.ts`)
+
+- **Task:** for each real ban/pick, rank all legal champions (not used earlier in the game; not burned by an earlier game
+  of the series under hard Fearless; in the data no team ever bans a burned champion, so they are excluded from bans too).
+- **Signals (12):** global pick/ban rate (60-day half-life), the same at this draft phase, 14-day trend, the acting team's
+  rate for this action (90-day half-life), the acting team's latest lineup's player pools in its open roles (120-day
+  half-life), role fit to the acting team's open roles, the opponent's pools and role fit, banned-against-opponent rate,
+  bans by either team earlier in the series, and how widely the champion is played. Open roles are inferred greedily from
+  historic role frequencies, never from the game's own roster (which would leak flex information).
+- **Model:** softmax regression, one weight vector per phase (ban 1, pick 1, ban 2, pick 2), L2, Adam, 250 iterations.
+- **Backtest:** games processed in time order; features use strictly earlier games plus earlier actions/games of the same
+  series. 5 rolling-origin folds (cutoffs 2026-01-01, 04-01, 05-15, 07-01, 09-01; last window to 12-01). Weights are fitted on
+  series starting before the cutoff only. Baselines: most popular (all earlier games), recency-weighted popularity, and
+  both multiplied by role fit. 95% intervals from 1,000 bootstrap resamples of whole series.
+- **Result:** top-5 51.6% vs 41.3% for the strongest baseline
+  (role-aware, recency-weighted), N = 13,597 actions / 270 series. Top-1 17.1%, top-3 38%.
+- **Ablation:** adding 4,522 public Leaguepedia drafts from other leagues (`scripts/fetch-extra.mjs`, feature context
+  only, never scored) gives top-5 52.2%, within the interval; the app keeps the simpler model.
+- **Tests:** legal-candidate fairness on every real action, a leak check, context construction, fitting, and backtest
+  file integrity (no fold trains on a series from its test window; N adds up) in `test/predict.test.ts`.
+
 ## 5. What we deliberately don't do
 - No win-probability or "draft score" model. With only tens of games per team in a scope, such a model would look
   precise without being reliable. Coaches get the counts and decide.

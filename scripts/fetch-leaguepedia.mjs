@@ -26,7 +26,7 @@ const SG_FIELDS = ["GameId", "MatchId", "OverviewPage", "Tournament", "Team1", "
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function cargo(table, fields, where) {
+export async function cargo(table, fields, where) {
   const rows = [];
   for (let offset = 0; ; offset += 500) {
     const u = new URL(API);

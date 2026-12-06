@@ -11,7 +11,8 @@
     "test": "node --test test/*.test.js test/*.test.ts",
     "data:fetch": "node scripts/fetch-leaguepedia.mjs",
     "data:build": "node scripts/build-dataset.mjs",
-    "validate": "node scripts/validate-fearless.mjs"
+    "validate": "node scripts/validate-fearless.mjs",
+    "backtest": "node scripts/backtest.ts --no-extra --out public/data/backtest.json"
   },
   "dependencies": {
     "react": "^19.3.1",
