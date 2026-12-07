@@ -121,3 +121,7 @@ tr:last-child td { border-bottom: 0; }
 .tbl-bt th, .tbl-bt td { padding: 5px 8px; border-bottom: 1px solid var(--line2); text-align: right; white-space: nowrap; }
 .tbl-bt th:first-child, .tbl-bt td:first-child { text-align: left; }
 .tbl-bt tr.hl td { font-weight: 600; background: var(--line2); }
+table.stage th.deep, table.stage td.deep { background: #f5f8ff; }
+table.stage tr.stage-section td { background: var(--line2); padding-top: 8px; }
+.stage-cell .smalln { color: var(--warn); font-size: 11px; }
+table.stage th .faint.small { font-weight: 400; }

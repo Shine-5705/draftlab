@@ -4,6 +4,7 @@ import { Bar, Card, Champ, Seg, WL, short } from "../ui/bits.tsx";
 import { SCOPES, eventsFor } from "../ui/filters.ts";
 import * as A from "../lib/analytics.ts";
 import type { Side } from "../lib/types.ts";
+import { StageShiftCard } from "../ui/StageShift.tsx";
 
 export default function Scout({ team, setTeam, openSeries }: { team: string; setTeam: (t: string) => void; openSeries: (m: string) => void }) {
   const { ds } = useData();
@@ -21,6 +22,7 @@ export default function Scout({ team, setTeam, openSeries }: { team: string; set
   const fp = useMemo(() => A.firstPicks(tg), [tg]);
   const pools = useMemo(() => A.playerPools(tg), [tg]);
   const shift = useMemo(() => A.fearlessShift(ds, all), [ds, all]);
+  const stage = useMemo(() => A.stageShift(all), [all]);
   const fallbacks = useMemo(() => A.comfortFallbacks(ds, all), [ds, all]);
   const find = useMemo(() => A.findings(ds, team, tg), [ds, team, tg]);
   const mw = useMemo(() => A.macro(tg, true), [tg]), ml = useMemo(() => A.macro(tg, false), [tg]);
@@ -67,6 +69,8 @@ export default function Scout({ team, setTeam, openSeries }: { team: string; set
           </tbody></table>
         </Card>
       </div>
+
+      <div style={{ marginBottom: 16 }}><StageShiftCard data={stage} team={team} /></div>
 
       <div className="grid g2" style={{ marginBottom: 16 }}>
         <Card title="Pick priority" note="share of games · early = in their first 3 picks">

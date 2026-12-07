@@ -256,3 +256,33 @@ export function denialCheck(tg: TeamGame[], k = 8, minPicks = 5): DenialRow[] {
     return row;
   });
 }
+
+// ---------- games 3, 4, 5: champion-level pick/ban shift ----------
+export interface StageCol { key: "1" | "2" | "3" | "4" | "5" | "3-5"; label: string; games: number }
+export interface StageCell { k: number; n: number; small: boolean }
+export interface StageShiftRow { champion: string; cells: StageCell[] }
+export interface StageShift { columns: StageCol[]; picks: StageShiftRow[]; bans: StageShiftRow[]; bansAgainst: StageShiftRow[] }
+export const SMALL_N = 5;
+
+/** Champion-by-champion view of how a team picks and bans in games 1, 2, 3, 4 and 5 of Fearless series, plus a
+ *  combined "3–5" column. Every cell is k/n (games with the action / games of that stage); cells with n < SMALL_N
+ *  are flagged as small samples. Rows are the champions most often picked (or banned) in games 3–5. Descriptive only. */
+export function stageShift(tg: TeamGame[], rows = 10): StageShift {
+  const defs: [StageCol["key"], string, (n: number) => boolean][] = [
+    ["1", "Game 1", (n) => n === 1], ["2", "Game 2", (n) => n === 2], ["3", "Game 3", (n) => n === 3],
+    ["4", "Game 4", (n) => n === 4], ["5", "Game 5", (n) => n === 5], ["3-5", "Games 3–5", (n) => n >= 3],
+  ];
+  const buckets = defs.map(([key, label, ok]) => ({ col: { key, label, games: 0 } as StageCol,
+    picks: new Map<string, number>(), bans: new Map<string, number>(), against: new Map<string, number>(), rows: tg.filter((t) => ok(t.g.n)) }));
+  for (const b of buckets) {
+    b.col.games = b.rows.length;
+    for (const { g, side } of b.rows) {
+      for (const r of g.roster[side]) inc(b.picks, r.champion);
+      g.actions.forEach(([s, t, c]) => { if (t !== "ban" || !c) return; inc(s === side ? b.bans : b.against, c); });
+    }
+  }
+  const deep = buckets[5];
+  const rank = (get: (b: (typeof buckets)[number]) => Map<string, number>): StageShiftRow[] =>
+    top(get(deep), rows).map(([champion]) => ({ champion, cells: buckets.map((b) => ({ k: get(b).get(champion) ?? 0, n: b.col.games, small: b.col.games < SMALL_N })) }));
+  return { columns: buckets.map((b) => b.col), picks: rank((b) => b.picks), bans: rank((b) => b.bans), bansAgainst: rank((b) => b.against) };
+}

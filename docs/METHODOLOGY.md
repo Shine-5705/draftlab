@@ -90,6 +90,15 @@
 - **Tests:** legal-candidate fairness on every real action, a leak check, context construction, fitting, and backtest
   file integrity (no fold trains on a series from its test window; N adds up) in `test/predict.test.ts`.
 
+## 4d. Games 3–5 pick shift (`stageShift` in `src/lib/analytics.ts`, `src/ui/StageShift.tsx`)
+
+- Columns: game 1, game 2, game 3, game 4, game 5 (by game number within the series) and a combined games 3–5.
+- Rows: the champions the team most often picked (or banned, or had banned against it) in games 3–5.
+- Cells: k/n, where n is the team's games at that stage and k is how many of them include the action. Columns with
+  n < 5 are flagged “small n”. Descriptive counts only; a count can drop in game 3+ because Fearless already burned it.
+- Tests (`test/stage.test.ts`): column sizes match the team's games per game number, k ≤ n, games 3–5 = game 3 + 4 + 5,
+  agreement with the existing Fearless shift counts, and small-n flagging.
+
 ## 5. What we deliberately don't do
 - No win-probability or "draft score" model. With only tens of games per team in a scope, such a model would look
   precise without being reliable. Coaches get the counts and decide.
